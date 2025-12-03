@@ -1,18 +1,22 @@
-import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { Stack } from 'expo-router';
+import { StyleSheet } from 'react-native';
 
-export default function NotFoundScreen() {
+export default function ServerErrorScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'Service Unavailable' }} />
       <ThemedView style={styles.container}>
-        <ThemedText type="title">This screen does not exist.</ThemedText>
-        <Link href="/" style={styles.link}>
-          <ThemedText type="link">Go to home screen!</ThemedText>
-        </Link>
+        <ThemedText type="title">😕 Oops, we hit a snag</ThemedText>
+        <ThemedText type="default" style={styles.message}>
+          Our servers are having a little trouble right now.
+          Don’t worry—it’s not you, it’s us.
+          Please try again in a few minutes.
+        </ThemedText>
+        <ThemedText type="muted" style={styles.tip}>
+          Tip: Check your internet connection just in case.
+        </ThemedText>
       </ThemedView>
     </>
   );
@@ -25,8 +29,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
-  link: {
+  message: {
     marginTop: 15,
-    paddingVertical: 15,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  tip: {
+    marginTop: 25,
+    textAlign: 'center',
+    fontSize: 13,
+    opacity: 0.7,
   },
 });

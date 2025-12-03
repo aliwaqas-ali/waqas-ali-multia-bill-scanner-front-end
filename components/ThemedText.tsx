@@ -5,7 +5,7 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
   darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link' | 'muted' | 'error';
 };
 
 export function ThemedText({
@@ -16,6 +16,7 @@ export function ThemedText({
   ...rest
 }: ThemedTextProps) {
   const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const MutedColor = useThemeColor({}, 'muted')
 
   return (
     <Text
@@ -26,12 +27,15 @@ export function ThemedText({
         type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
         type === 'subtitle' ? styles.subtitle : undefined,
         type === 'link' ? styles.link : undefined,
+        type === 'muted' ? { ...styles.muted, color: MutedColor } : undefined,
+        type === 'error' ? { ...styles.error } : undefined,
         style,
       ]}
       {...rest}
     />
   );
 }
+
 
 const styles = StyleSheet.create({
   default: {
@@ -57,4 +61,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#0a7ea4',
   },
+  muted: {
+    fontSize: 12,
+  },
+  error: {
+    fontSize: 12,
+    color: "red",
+  }
 });
