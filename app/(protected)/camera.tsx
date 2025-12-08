@@ -17,7 +17,6 @@ export default function ScannerScreen() {
   let { saveNewBill } = useScannedBills();
 
   let color = useThemeColor({}, "text");
-  1;
   const primary = useThemeColor({}, "primary");
 
   if (!permission) return <View />;

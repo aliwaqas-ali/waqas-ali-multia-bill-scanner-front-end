@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Multi Bill Scanner",
-    "slug": "multi-bill-scanner",
+    "slug": "multi-bill-scanner-waqas-school-project",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -41,6 +41,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "83f5ca4a-062b-454d-960f-7474f5b18de8"
+      }
+    },
+    "owner": "aeonroamer"
   }
 }

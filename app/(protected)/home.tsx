@@ -5,7 +5,6 @@ import { ThemedButton } from "@/components/ThemedButton";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { TopBar } from "@/components/TopBar";
-import { useAuth } from "@/hooks/useAuth";
 import { useScannedBills } from "@/hooks/useBills";
 import { useThemeColor } from "@/hooks/useThemeColor";
 import { router } from "expo-router";
@@ -13,7 +12,6 @@ import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
-  const { logout, isLoggedIn } = useAuth();
   const { scannedBills, sum, deleteBill } = useScannedBills();
   const accent = useThemeColor({}, "surface");
   const border = useThemeColor({}, "border");
