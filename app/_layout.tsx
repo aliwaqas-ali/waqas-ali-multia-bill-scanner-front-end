@@ -4,7 +4,11 @@ import { BillsProvider } from "@/hooks/useBills";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { ErrorOverlayProvider } from "@/hooks/useErrorOverlay";
 import { WarningOverlayProvider } from "@/hooks/usewarning";
-import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import {
+    DarkTheme,
+    DefaultTheme,
+    ThemeProvider,
+} from "@react-navigation/native";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
@@ -35,7 +39,6 @@ function RootNavigator() {
   );
 }
 
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
@@ -43,7 +46,9 @@ export default function RootLayout() {
       <ErrorOverlayProvider>
         <AuthProvider>
           <BillsProvider>
-            <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+            <ThemeProvider
+              value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+            >
               <RootNavigator />
               <StatusBar style="auto" />
             </ThemeProvider>

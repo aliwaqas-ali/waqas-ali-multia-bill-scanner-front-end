@@ -10,11 +10,18 @@ const WarningOverlayContext = createContext<WarningContextType | null>(null);
 
 export const useWarningOverlay = () => {
   const ctx = useContext(WarningOverlayContext);
-  if (!ctx) throw new Error("useWarningOverlay must be used inside <WarningOverlayProvider>");
+  if (!ctx)
+    throw new Error(
+      "useWarningOverlay must be used inside <WarningOverlayProvider>"
+    );
   return ctx;
 };
 
-export const WarningOverlayProvider = ({ children }: { children: React.ReactNode }) => {
+export const WarningOverlayProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
   const [warning, setWarning] = useState<string | null>(null);
 
   const showWarning = useCallback((message: string) => {
